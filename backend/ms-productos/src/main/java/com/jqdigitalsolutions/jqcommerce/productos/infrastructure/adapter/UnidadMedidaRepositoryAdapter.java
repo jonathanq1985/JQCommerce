@@ -125,4 +125,20 @@ public class UnidadMedidaRepositoryAdapter
         unidadMedidaJpaRepository.save(entity);
 
     }
+    @Override
+    public void activar(Long idUnidad) {
+
+        UnidadMedidaEntity entity =
+                unidadMedidaJpaRepository
+                        .findById(idUnidad)
+                        .orElseThrow(() ->
+                                new RuntimeException(
+                                        "Unidad de medida no encontrada"
+                                ));
+
+        entity.setEstado(true);
+        unidadMedidaJpaRepository.save(entity);
+
+    }
+
 }

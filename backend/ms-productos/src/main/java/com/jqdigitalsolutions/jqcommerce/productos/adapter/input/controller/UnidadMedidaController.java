@@ -29,12 +29,16 @@ public class UnidadMedidaController {
             actualizarUnidadMedidaUseCase;
     private final DesactivarUnidadMedidaUseCase
             desactivarUnidadMedidaUseCase;
+    private final ActivarUnidadMedidaUseCase
+            activarUnidadMedidaUseCase;
+
     public UnidadMedidaController(
             RegistrarUnidadMedidaUseCase registrarUnidadMedidaUseCase,
             ListarUnidadMedidaUseCase listarUnidadMedidaUseCase,
             BuscarUnidadMedidaPorIdUseCase buscarUnidadMedidaPorIdUseCase,
             ActualizarUnidadMedidaUseCase actualizarUnidadMedidaUseCase,
-            DesactivarUnidadMedidaUseCase desactivarUnidadMedidaUseCase) {
+            DesactivarUnidadMedidaUseCase desactivarUnidadMedidaUseCase,
+            ActivarUnidadMedidaUseCase activarUnidadMedidaUseCase) {
 
         this.registrarUnidadMedidaUseCase =
                 registrarUnidadMedidaUseCase;
@@ -50,6 +54,8 @@ public class UnidadMedidaController {
 
         this.desactivarUnidadMedidaUseCase =
                 desactivarUnidadMedidaUseCase;
+        this.activarUnidadMedidaUseCase =
+                activarUnidadMedidaUseCase;
 
     }
 
@@ -206,5 +212,13 @@ public class UnidadMedidaController {
         desactivarUnidadMedidaUseCase.ejecutar(id);
 
     }
+    @PatchMapping("/{id}/activar")
+    public void activarUnidadMedida(
+            @PathVariable Long id) {
+        LOGGER.info("Activando unidad de medida con id {}", id);
+        activarUnidadMedidaUseCase.ejecutar(id);
+
+    }
+
 
 }
