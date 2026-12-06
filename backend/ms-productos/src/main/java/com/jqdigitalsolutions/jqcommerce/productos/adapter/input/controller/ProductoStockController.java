@@ -183,5 +183,10 @@ public class ProductoStockController {
                 .ejecutar(id);
 
     }
+    @PutMapping("/{id}/descontar-stock")
+    public void descontarStock(@PathVariable Long id, @RequestParam Integer cantidad) {
+        actualizarProductoStockUseCase.descontarStock(id, cantidad);
+
+    }
 
 }

@@ -22,7 +22,19 @@ public class ActualizarProductoStockUseCase {
     public ProductoStock ejecutar(ProductoStock productoStock) {
 
         return productoStockRepositoryPort.actualizar(productoStock);
+    }
+    public void descontarStock(Long idStock, Integer cantidad) {
+        ProductoStock productoStock = productoStockRepositoryPort.buscarPorId(idStock)
+                        .orElseThrow(() ->
+                                new RuntimeException(
+                                        "Stock no encontrado"
+                                ));
+
+        productoStock.setStockActual(productoStock.getStockActual() - cantidad);
+
+        productoStockRepositoryPort.actualizar(productoStock);
 
     }
+
 
 }

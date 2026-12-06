@@ -2,10 +2,7 @@ package com.jqdigitalsolutions.jqcommerce.configuracion.adapter.input.controller
 
 import com.jqdigitalsolutions.jqcommerce.configuracion.adapter.input.dto.ParametroSistemaRequest;
 import com.jqdigitalsolutions.jqcommerce.configuracion.adapter.input.dto.ParametroSistemaResponse;
-import com.jqdigitalsolutions.jqcommerce.configuracion.application.service.ActualizarParametroSistemaUseCase;
-import com.jqdigitalsolutions.jqcommerce.configuracion.application.service.BuscarParametroSistemaPorIdUseCase;
-import com.jqdigitalsolutions.jqcommerce.configuracion.application.service.ListarParametroSistemaUseCase;
-import com.jqdigitalsolutions.jqcommerce.configuracion.application.service.RegistrarParametroSistemaUseCase;
+import com.jqdigitalsolutions.jqcommerce.configuracion.application.service.*;
 import com.jqdigitalsolutions.jqcommerce.configuracion.domain.model.ParametroSistema;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,12 +24,16 @@ public class ParametroSistemaController {
     private final BuscarParametroSistemaPorIdUseCase    buscarParametroSistemaPorIdUseCase;
     private final ActualizarParametroSistemaUseCase
             actualizarParametroSistemaUseCase;
+    private final BuscarParametroSistemaPorCodigoUseCase
+            buscarParametroSistemaPorCodigoUseCase;
     //contructor
     public ParametroSistemaController(
             RegistrarParametroSistemaUseCase registrarParametroSistemaUseCase,
             ListarParametroSistemaUseCase listarParametroSistemaUseCase,
             BuscarParametroSistemaPorIdUseCase buscarParametroSistemaPorIdUseCase,
-            ActualizarParametroSistemaUseCase actualizarParametroSistemaUseCase) {
+            ActualizarParametroSistemaUseCase actualizarParametroSistemaUseCase,
+            BuscarParametroSistemaPorCodigoUseCase
+                    buscarParametroSistemaPorCodigoUseCase) {
 
         this.registrarParametroSistemaUseCase =
                 registrarParametroSistemaUseCase;
@@ -45,6 +46,8 @@ public class ParametroSistemaController {
 
         this.actualizarParametroSistemaUseCase =
                 actualizarParametroSistemaUseCase;
+        this.buscarParametroSistemaPorCodigoUseCase =
+                buscarParametroSistemaPorCodigoUseCase;
     }
 
     @PostMapping
@@ -193,6 +196,25 @@ public class ParametroSistemaController {
                 actualizado.getDescripcion()
         );
 
+    }
+    @GetMapping("/codigo/{codigo}")
+    public ParametroSistemaResponse buscarPorCodigo(@PathVariable String codigo) {
+        LOGGER.info("Consultando parametro por codigo {}", codigo);
+        ParametroSistema parametro = buscarParametroSistemaPorCodigoUseCase
+                        .ejecutar(codigo)
+                        .orElseThrow(() ->
+                                new RuntimeException(
+                                        "Parametro no encontrado"
+                                )
+                        );
+        return new ParametroSistemaResponse(
+                parametro.getIdParametro(),
+                parametro.getEmpresaId(),
+                parametro.getCodigo(),
+                parametro.getNombre(),
+                parametro.getValor(),
+                parametro.getDescripcion()
+        );
     }
 
 }

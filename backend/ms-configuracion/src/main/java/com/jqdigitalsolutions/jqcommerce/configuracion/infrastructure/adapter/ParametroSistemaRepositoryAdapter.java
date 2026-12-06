@@ -22,8 +22,7 @@ public class ParametroSistemaRepositoryAdapter implements ParametroSistemaReposi
     }
 
     @Override
-    public ParametroSistema guardar(
-            ParametroSistema parametroSistema) {
+    public ParametroSistema guardar(ParametroSistema parametroSistema) {
 
         ParametroSistemaEntity entity = ParametroSistemaEntity.builder()
                         .empresaId(
@@ -82,41 +81,41 @@ public class ParametroSistemaRepositoryAdapter implements ParametroSistemaReposi
     }
 
     @Override
-    public ParametroSistema actualizar(
-            ParametroSistema parametroSistema) {
+    public ParametroSistema actualizar(ParametroSistema parametroSistema) {
 
-        ParametroSistemaEntity entity =
-                parametroSistemaJpaRepository
-                        .findById(
-                                parametroSistema.getIdParametro()
-                        )
+        ParametroSistemaEntity entity = parametroSistemaJpaRepository
+                        .findById(parametroSistema.getIdParametro())
                         .orElseThrow(() ->
                                 new RuntimeException(
                                         "Parametro del sistema no encontrado"
                                 )
                         );
 
-        entity.setEmpresaId(
-                parametroSistema.getEmpresaId()
-        );
-
-        entity.setCodigo(
-                parametroSistema.getCodigo()
-        );
-
-        entity.setNombre(
-                parametroSistema.getNombre()
-        );
-
+        entity.setEmpresaId(parametroSistema.getEmpresaId());
+        entity.setCodigo(parametroSistema.getCodigo());
+        entity.setNombre(parametroSistema.getNombre());
         entity.setValor(parametroSistema.getValor());
-
-        entity.setDescripcion(
-                parametroSistema.getDescripcion()
-        );
-
+        entity.setDescripcion(parametroSistema.getDescripcion());
         parametroSistemaJpaRepository.save(entity);
-
         return parametroSistema;
+
+    }
+    @Override
+    public Optional<ParametroSistema> buscarPorCodigo(String codigo) {
+        return parametroSistemaJpaRepository.findByCodigo(codigo)
+                .map(this::mapToDomain);
+
+    }
+    private ParametroSistema mapToDomain(ParametroSistemaEntity entity) {
+
+        return ParametroSistema.builder()
+                .idParametro(entity.getIdParametro())
+                .empresaId(entity.getEmpresaId())
+                .codigo(entity.getCodigo())
+                .nombre(entity.getNombre())
+                .valor(entity.getValor())
+                .descripcion(entity.getDescripcion())
+                .build();
 
     }
 

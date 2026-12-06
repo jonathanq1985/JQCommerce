@@ -43,4 +43,59 @@ public class ClienteService {
 
     }
 
+    public ClienteEntity actualizar(Long idCliente,ClienteEntity clienteActualizado) {
+
+        ClienteEntity cliente =buscarPorId(idCliente);
+
+        cliente.setIdEmpresa(
+                clienteActualizado.getIdEmpresa()
+        );
+
+        cliente.setTipoDocumento(
+                clienteActualizado.getTipoDocumento()
+        );
+
+        cliente.setNumeroDocumento(
+                clienteActualizado.getNumeroDocumento()
+        );
+
+        cliente.setNombres(
+                clienteActualizado.getNombres()
+        );
+
+        cliente.setApellidos(
+                clienteActualizado.getApellidos()
+        );
+
+        cliente.setCorreo(
+                clienteActualizado.getCorreo()
+        );
+
+        cliente.setTelefono(
+                clienteActualizado.getTelefono()
+        );
+
+        cliente.setFechaNacimiento(
+                clienteActualizado.getFechaNacimiento()
+        );
+
+        return clienteRepository.save(cliente);
+
+    }
+    public void desactivar(Long idCliente) {
+
+        ClienteEntity cliente = buscarPorId(idCliente);
+        cliente.setEstado(false);
+        clienteRepository.save(cliente);
+    }
+    public void activar(Long idCliente) {
+
+        ClienteEntity cliente = buscarPorId(idCliente);
+        cliente.setEstado(true);
+        clienteRepository.save(cliente);
+    }
+
+
+
+
 }
